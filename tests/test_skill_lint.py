@@ -250,6 +250,9 @@ def test_skill_documents_api_key_setup():
     assert "anymoment[cli]>=2.2.0" in changelog
     assert "occurrence.due" in changelog
     assert "business_calendar" in changelog
+    assert "am events add" in skill
+    assert "am events import" in skill
+    assert "am events add --file" in reference
     assert "invalid_api_key" in changelog
     assert "verify_webhook" in changelog
     assert ">=2.0.1" not in skill

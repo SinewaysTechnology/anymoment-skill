@@ -164,7 +164,7 @@ _SEARCH_FLAGS = _AGENDA_FLAGS + [
 ]
 _SEARCH_VALUES = _AGENDA_VALUES + ["--limit", "-l", "--offset"]
 
-# Subcommands of anymoment 2.1. Global agent flags are added in _check_args.
+# Subcommands of anymoment 2.2. Global agent flags are added in _check_args.
 _WINDOW_FLAGS = ["--calendar", "-c", "--host", "-h", "--raw", "--pipe"]
 _WINDOW_VALUES = ["--calendar", "-c", "--host", "-h"]
 ANYMOMENT_COMMANDS: dict = {
@@ -312,6 +312,12 @@ ANYMOMENT_COMMANDS: dict = {
         "toggle": _leaf(["--raw"], 1, []),
         "instances": _leaf(["--from", "--to", "--optimized", "--raw"], 1, ["--from", "--to"]),
         "next": _leaf(["--raw"], 1, []),
+        "export": _leaf(
+            ["--format", "--from", "--to", "--out", "--raw"],
+            1,
+            ["--format", "--from", "--to", "--out"],
+        ),
+        "batch": _leaf(["--host", "-h"], 0, ["--host", "-h"]),
         "add": _leaf(
             [
                 "--title",
@@ -330,7 +336,6 @@ ANYMOMENT_COMMANDS: dict = {
                 "--file",
                 "--host",
                 "-h",
-                "--raw",
             ],
             0,
             [
@@ -352,37 +357,10 @@ ANYMOMENT_COMMANDS: dict = {
             ],
         ),
         "import": _leaf(
-            [
-                "--name",
-                "--description",
-                "-d",
-                "--timezone",
-                "-z",
-                "--calendar",
-                "-c",
-                "--host",
-                "-h",
-                "--raw",
-            ],
+            ["--name", "--description", "-d", "--timezone", "-z", "--calendar", "-c", "--host", "-h"],
             1,
-            [
-                "--name",
-                "--description",
-                "-d",
-                "--timezone",
-                "-z",
-                "--calendar",
-                "-c",
-                "--host",
-                "-h",
-            ],
+            ["--name", "--description", "-d", "--timezone", "-z", "--calendar", "-c", "--host", "-h"],
         ),
-        "export": _leaf(
-            ["--format", "--from", "--to", "--out", "--raw"],
-            1,
-            ["--format", "--from", "--to", "--out"],
-        ),
-        "batch": _leaf(["--host", "-h"], 0, ["--host", "-h"]),
     },
 }
 

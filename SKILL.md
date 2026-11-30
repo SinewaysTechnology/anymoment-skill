@@ -31,9 +31,10 @@ Lead with today, and ask only for the fields you will relay:
 - Today, this week, next week: `am today --json --fields events,failures`, `am week --json --fields events,failures`, `am next --json --fields events,failures`
 - Another window: `am agenda "tomorrow" --json --fields events,failures`
 - Search: `am agenda search "standup" --json`
-- Exact clock time, not a business-day rule: `am events add --title "Dentist" --start START --timezone Europe/Madrid --dry-run`, then drop `--dry-run`
-- Natural language: `am events create "Team sync Tuesdays at 2pm" --dry-run`, then the same command without `--dry-run`
-- Last, first, or nth business day, roll, a holiday calendar, or a custom weekend: do not use `--rrule`. Post the JSON in `references/cli.md`.
+- Exact fields: `am events add --title "Dentist" --start START --end END --calendar Work --json`. Preview with `--dry-run`.
+- Natural language: `am events create "Team sync Tuesdays at 2pm" --dry-run`, then drop `--dry-run`
+- Import an .ics file: `am events import invite.ics --calendar Work --json`
+- Business-day rules: do not use `--rrule`. Post the JSON in `references/cli.md`.
 - Update: `am update EVENT_ID --title "New name" --yes`
 - Delete: `am rm EVENT_ID --yes`
 - Calendars: `am ls --json --fields result`
