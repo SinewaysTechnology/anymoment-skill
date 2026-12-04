@@ -32,6 +32,13 @@ jobs:
       - name: Publish with provenance
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # n8n's prepublishOnly hook (`n8n-node prerelease`) exits 1 unless
+          # RELEASE_MODE is set. Official n8n publish.yml runs `npm run release`
+          # in GitHub Actions, which sets this env and then publishes with
+          # provenance. Lint and build already ran in the steps above, so we
+          # publish the built package directly with the same env, plus
+          # --access public for the first unscoped publish.
+          RELEASE_MODE: 'true'
         run: |
           if [ -n "$NPM_TOKEN" ]; then
             npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
