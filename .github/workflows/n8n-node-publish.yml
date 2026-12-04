@@ -1,7 +1,8 @@
 name: Publish n8n community node
 
-# Publishes n8n/nodes when main changes under n8n/nodes/**, when someone
-# starts the workflow by hand, or when a tag n8n-nodes-anymoment-v* is pushed.
+# Publishes n8n/nodes when main changes under n8n/nodes/** or this
+# workflow file, when someone starts the workflow by hand, or when a
+# tag n8n-nodes-anymoment-v* is pushed.
 # The filename must stay n8n-node-publish.yml (npm trusted publisher binding).
 on:
   workflow_dispatch:
@@ -10,6 +11,7 @@ on:
       - main
     paths:
       - 'n8n/nodes/**'
+      - '.github/workflows/n8n-node-publish.yml'
     tags:
       - 'n8n-nodes-anymoment-v*'
 
@@ -66,6 +68,6 @@ jobs:
           # n8n's prepublishOnly hook (`n8n-node prerelease`) exits 1 unless
           # RELEASE_MODE is set. Official n8n publish.yml sets this in
           # GitHub Actions and then publishes with provenance.
-          # Auth is npm trusted publishing (OIDC). No NPM_TOKEN is required.
+          # Auth is npm trusted publishing (OIDC) only.
           RELEASE_MODE: 'true'
         run: npm publish --provenance --access public
