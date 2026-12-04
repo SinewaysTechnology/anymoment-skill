@@ -1,6 +1,7 @@
 ---
 name: anymoment
 description: Read and write AnyMoment calendars with the anymoment CLI 2.2. Use for today's agenda, free time, creating or updating events, business-day rules, occurrence.due webhooks, and listing calendars.
+license: MIT-0
 metadata:
   version: "2.2.0"
   homepage: "https://anymoment.sineways.tech/?ref=clawhub-skill"
