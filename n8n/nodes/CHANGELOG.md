@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Remove the public OpenAPI URL from the README and reword the API notes.
+
 ## 0.1.0
 
 - AnyMoment API credential with a calendars test request.

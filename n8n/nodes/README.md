@@ -72,14 +72,14 @@ The one-time generated secret is stored in the workflow's static data, not in th
 3. Activate the workflow. AnyMoment creates the rule, links it, and subscribes this n8n URL.
 4. Add an **AnyMoment** node on **Preview Next Dates**, point it at the same rule, and run it once to see the upcoming dates before the first delivery.
 
-## What the OpenAPI spec does not describe
+## API and webhook notes
 
-The live spec at `https://api.anymoment.sineways.tech/openapi.json` is the source for paths, bodies, and query parameters. A few things the nodes need are missing from that document. They follow the API source and the webhook notes in this repository, and they are called out here so they are not mistaken for spec fields.
+A few things the nodes need follow the API source and the webhook notes in this repository. They are called out here so they are not mistaken for ordinary documented fields.
 
-- `occurrence.due` is not named. `event_types` is an open array of strings. The values the API actually sends are `event.created`, `event.updated`, `event.deleted`, and `occurrence.due`.
-- The delivery body and the headers `X-AnyMoment-Signature`, `X-AnyMoment-Timestamp`, and `X-AnyMoment-Delivery` are not in the spec. The signature is hex HMAC-SHA256 over `timestamp + "." + raw body`, using the raw bytes (sorted compact JSON). Re-encoding the JSON will not match.
-- `recurrence` is an integer enum `0` to `7` with no labels. Monthly rules in this node send `2`. The value `7` has no label in the spec or the recurrence guide.
+- `event_types` is an open array of strings. The values the API actually sends are `event.created`, `event.updated`, `event.deleted`, and `occurrence.due`.
+- The delivery body and the headers `X-AnyMoment-Signature`, `X-AnyMoment-Timestamp`, and `X-AnyMoment-Delivery` follow the webhook notes in this repository. The signature is hex HMAC-SHA256 over `timestamp + "." + raw body`, using the raw bytes (sorted compact JSON). Re-encoding the JSON will not match.
+- `recurrence` is an integer enum `0` to `7` with no labels. Monthly rules in this node send `2`. The value `7` has no label in the recurrence guide.
 - There is no preview endpoint for a structured rule. Preview Next Dates reads saved instances.
-- `x-auth-token` and `authorization` are both marked optional. Production requires `x-auth-token` unless `Authorization: Bearer` carries an `am_live_` API key.
+- Production requires `x-auth-token` unless `Authorization: Bearer` carries an `am_live_` API key.
 - A generated subscription secret is returned only by the create call. List and get omit it. A secret you supply is stored and not returned.
-- The spec does not bound `occurrence_offset_seconds` or the secret length. The API source caps the offset at plus or minus 7 days and secrets at 16 to 256 characters. The node sends the values through and does not invent those limits as validation.
+- The API source caps `occurrence_offset_seconds` at plus or minus 7 days and secrets at 16 to 256 characters. The node sends the values through and does not invent those limits as validation.
