@@ -5,7 +5,10 @@
 	"license": "MIT",
 	"homepage": "https://anymoment.sineways.tech/?ref=n8n-node",
 	"keywords": ["n8n-community-node-package"],
-	"author": "David Jonas <david@sineways.tech>",
+	"author": {
+		"name": "David Jonas",
+		"email": "david@sineways.tech"
+	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/SinewaysTechnology/anymoment-skill.git",
