@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Set the package author to David Jonas <david@sineways.tech>.
+
 ## 0.1.1
 
 - Rewrite the README as a user guide for installing the node, creating an API key, and using occurrence.due.
