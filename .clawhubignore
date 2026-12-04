@@ -1,0 +1,11 @@
+# Gitignore-style patterns, per https://docs.openclaw.ai/clawhub/skill-format
+# Exclude the n8n node and repo tooling from a ClawHub skill publish.
+n8n/
+.github/
+tests/
+requirements-dev.txt
+pyproject.toml
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.pyc
