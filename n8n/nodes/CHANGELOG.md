@@ -2,7 +2,8 @@
 
 ## 0.1.1
 
-- Remove the public OpenAPI URL from the README and reword the API notes.
+- Rewrite the README as a user guide for installing the node, creating an API key, and using occurrence.due.
+- Move developer API and webhook notes to DEVELOPMENT.md, which is not included in the npm tarball.
 
 ## 0.1.0
 
