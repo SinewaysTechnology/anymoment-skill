@@ -1,13 +1,13 @@
 {
 	"name": "n8n-nodes-anymoment",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n community nodes for AnyMoment business-day rules and occurrence.due webhooks.",
 	"license": "MIT",
 	"homepage": "https://anymoment.sineways.tech/?ref=n8n-node",
 	"keywords": ["n8n-community-node-package"],
 	"author": {
-		"name": "Sineways Technology",
-		"email": "ari.claw.automations@gmail.com"
+		"name": "David Jonas",
+		"email": "david@sineways.tech"
 	},
 	"repository": {
 		"type": "git",
