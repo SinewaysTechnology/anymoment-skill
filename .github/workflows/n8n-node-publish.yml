@@ -1,12 +1,23 @@
 name: Publish n8n community node
 
-# Publishes n8n/nodes only. Nothing in this repository runs this workflow
-# unless someone starts it by hand or pushes a tag n8n-nodes-anymoment-v*.
+# Publishes n8n/nodes when main changes under n8n/nodes/** or this
+# workflow file, when someone starts the workflow by hand, or when a
+# tag n8n-nodes-anymoment-v* is pushed.
+# The filename must stay n8n-node-publish.yml (npm trusted publisher binding).
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+    paths:
+      - 'n8n/nodes/**'
+      - '.github/workflows/n8n-node-publish.yml'
     tags:
       - 'n8n-nodes-anymoment-v*'
+
+concurrency:
+  group: n8n-node-publish
+  cancel-in-progress: false
 
 permissions:
   id-token: write
@@ -22,25 +33,41 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # npm trusted publishing needs Node >= 22.14.0 and npm >= 11.5.1.
+          # Node 24 is the version in npm's trusted publishing GitHub example.
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: n8n/nodes/package-lock.json
+      - name: Ensure npm supports trusted publishing
+        run: npm install -g npm@latest
+      - name: Skip if this version is already on npm
+        id: check_version
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          latest="$(npm view n8n-nodes-anymoment version)"
+          echo "package.json version: ${version}"
+          echo "npm latest: ${latest}"
+          if [ "${version}" = "${latest}" ]; then
+            echo "n8n-nodes-anymoment@${version} is already the published latest. Skipping publish."
+            echo "skip_publish=true" >> "${GITHUB_OUTPUT}"
+          elif npm view "n8n-nodes-anymoment@${version}" version >/dev/null 2>&1; then
+            echo "n8n-nodes-anymoment@${version} is already on npm (latest is ${latest}). Skipping publish."
+            echo "skip_publish=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "n8n-nodes-anymoment@${version} is not on npm yet. Will publish."
+            echo "skip_publish=false" >> "${GITHUB_OUTPUT}"
+          fi
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - name: Publish with provenance
+        if: steps.check_version.outputs.skip_publish != 'true'
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           # n8n's prepublishOnly hook (`n8n-node prerelease`) exits 1 unless
-          # RELEASE_MODE is set. Official n8n publish.yml runs `npm run release`
-          # in GitHub Actions, which sets this env and then publishes with
-          # provenance. Lint and build already ran in the steps above, so we
-          # publish the built package directly with the same env, plus
-          # --access public for the first unscoped publish.
+          # RELEASE_MODE is set. Official n8n publish.yml sets this in
+          # GitHub Actions and then publishes with provenance.
+          # Auth is npm trusted publishing (OIDC) only.
           RELEASE_MODE: 'true'
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          fi
-          npm publish --provenance --access public
+        run: npm publish --provenance --access public
